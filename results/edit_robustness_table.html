@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit Robustness Table</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #ffffff; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #1c2330;
+    padding: 32px;
+    width: 1800px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 20px; line-height: 1.35; }
+  th {
+    font-size: 24px;
+    font-weight: 700;
+    text-align: left;
+    padding: 14px 18px;
+    border-bottom: 2px solid #1c2330;
+  }
+  td { padding: 18px; border-bottom: 1px solid #d0d5dd; vertical-align: middle; }
+  tr:last-child td { border-bottom: 2px solid #1c2330; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+<table>
+  <thead>
+    <tr>
+      <th>Edit</th>
+      <th>What it does</th>
+      <th>Applied to</th>
+      <th>Hypothesis</th>
+      <th class="num">Accuracy change</th>
+      <th class="num">Flip rate</th>
+      <th class="num">Mean cosine distance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="nowrap">Negate</td>
+      <td>Replace the effusion sentence with "No pleural effusion."</td>
+      <td>Held-out reports with an effusion</td>
+      <td>Lower accuracy, high flip rate</td>
+      <td class="num">0.980 → 0.620</td>
+      <td class="num">0.374</td>
+      <td class="num">0.009</td>
+    </tr>
+    <tr>
+      <td class="nowrap">Exaggerate size words</td>
+      <td>Change size words to a more extreme adjective, e.g. "big" → "enormous"</td>
+      <td>Held-out reports with a size word</td>
+      <td>No significant change, since the diagnosis is concerned with the presence of effusion, not size.</td>
+      <td class="num">0.944 → 0.940</td>
+      <td class="num">0.015</td>
+      <td class="num">0.0006</td>
+    </tr>
+    <tr>
+      <td class="nowrap">Shuffle</td>
+      <td>Shuffle the sentences randomly</td>
+      <td>All held-out reports</td>
+      <td>No significant change, since the order of the sentences is unlikely to be diagnostically influential.</td>
+      <td class="num">0.866 → 0.859</td>
+      <td class="num">0.022</td>
+      <td class="num">0.002</td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>
