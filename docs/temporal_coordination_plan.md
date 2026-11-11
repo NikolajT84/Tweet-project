@@ -1,7 +1,7 @@
 # Plan: Temporal Coordination Analysis & Time-Shuffled Null Model
 
 **Owner:** Otis
-**Status:** planned. This is the outside-the-curriculum method I'm proposing; open for comments.
+**Status:** implemented in `notebooks/temporal.ipynb` (sections 1–7). This is the outside-the-curriculum method; open for comments.
 
 ## 1. Why we need this
 
@@ -33,10 +33,17 @@ To avoid a quadratic blow-up in huge viral groups, I'll sort each group by time 
 **Question:** is `n_sync` for an account pair higher than we'd expect if the accounts posted the same content independently of each other?
 
 **Procedure:**
-1. Keep **what** each account posted and **how much**. Destroy only the **timing alignment** between accounts by applying a random **circular time shift** to each account's whole timeline. This keeps each account's own posting rhythm (bursts, daily pattern), which a full shuffle would destroy.
+1. Keep **what** each account posted and **how much**. Destroy only the fine **timing alignment** between accounts: move each account's whole timeline by its own random offset drawn from **[-6 h, +6 h]** (wrapping around the data period). This keeps each account's own posting rhythm and keeps its posts in the same news cycle.
 2. Recompute `n_sync` for every candidate account pair under the shifted times.
-3. Repeat K times (K ≈ 200–1000, depending on runtime).
+3. Repeat K = 1000 times.
 4. Empirical p-value per pair: `p = (1 + #{null ≥ observed}) / (K + 1)`.
+
+**Why a bounded shift (tested on the data):**
+- Shifting over the whole ~3-week period made almost every pair significant, because two ordinary users sharing a viral post at its peak never line up again. Organic virality was not controlled for.
+- Permuting posting times inside each content cluster made almost nothing significant, because many clusters contain only the two accounts being tested, so swapping their times changes nothing.
+- The ±6 h shift sits between the two. Sensitivity to 1 h / 24 h shifts is reported.
+
+**Limitation:** the alignment survives when two accounts get offsets less than Δt apart (probability ≈ Δt / shift), so the test is only used for Δt = 1 min (main) and 10 min. The 60-minute window is descriptive only.
 
 **Multiple testing:** we test thousands of account pairs, so some will look significant by luck. I'll control the false discovery rate with **Benjamini–Hochberg** (q = 0.05).
 
@@ -62,9 +69,9 @@ MinHash + LSH (done)  →  temporal filter + permutation test (this)  →  accou
 
 | # | Deliverable | Location |
 |---|---|---|
-| 1 | Code: content groups, Δt pairs, permutation test, BH correction, account features (documented functions) | `src/temporal.py` |
+| 1 | Code: content groups, Δt pairs, permutation test, BH correction, account features (documented functions, defined in the notebook so the appendix is self-contained) | `notebooks/temporal.ipynb`, merged into `main_notebook.ipynb` before submission |
 | 2 | Notebook section "Temporal coordination analysis" with explanations and run instructions (can start from `similarity_edges.csv` + `tweets_combined.csv`, skipping LSH) | `notebooks/main_notebook.ipynb` |
-| 3 | `account_edges.csv`: `user_a, user_b, n_sync, median_dt, p_value, q_value, significant` (one file per Δt window) | `data/processed/` |
+| 3 | `account_edges_{1min,10min}.csv`: `user_a, user_b, n_sync, n_pairs, median_dt, null_mean, p_value, q_value, significant`; `account_edges_60min_untested.csv` (no p-values) | `data/processed/` |
 | 4 | `account_features.csv`: per-account features listed above | `data/processed/` |
 | 5 | Figures: Δt distribution; observed vs. null `n_sync`; sensitivity to Δt | `results/` |
 | 6 | Report text: **3.2 Temporal coordination analysis** (incl. a short explanation of the permutation test as our outside method), the matching **Results** subsection and part of **Discussion** (limitations: window choice, fast organic retweets, one-month data window) | report |
