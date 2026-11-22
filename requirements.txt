@@ -4,3 +4,6 @@ matplotlib
 scikit-learn
 jupyter
 kagglehub
+datasketch
+tqdm
+networkx
