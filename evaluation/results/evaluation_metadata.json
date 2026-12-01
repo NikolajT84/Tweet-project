@@ -1,0 +1,33 @@
+{
+  "python": "3.13.5",
+  "package_versions": {
+    "pandas": "2.2.3",
+    "numpy": "2.1.3",
+    "networkx": "3.4.2",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.0"
+  },
+  "input_files": [
+    "account_edges_60min_untested.csv",
+    "account_edges_1min.csv"
+  ],
+  "edge_weight": "n_sync",
+  "reference_seed": 42,
+  "reference_resolution": 1.0,
+  "reference_modularity": 0.9600799659800082,
+  "modularity_scoring_resolution": 1.0,
+  "seeds": [
+    42,
+    7,
+    99,
+    123,
+    2024
+  ],
+  "resolutions": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "evaluated_runs": 15,
+  "flagged_one_minute_pairs": 752
+}
